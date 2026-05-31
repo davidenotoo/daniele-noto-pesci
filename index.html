@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniele Noto | Tropical Aquarium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #0f172a; }
+        .gradient-text { background: linear-gradient(90deg, #ff007f, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .fish-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .fish-card:hover { transform: translateY(-15px); }
+        .hero-pattern { background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 30px 30px; }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <nav class="p-6 flex justify-between items-center max-w-7xl mx-auto">
+        <h1 class="text-3xl font-black tracking-tighter">DN<span class="text-pink-500">.</span>AQUARIUM</h1>
+        <div class="space-x-8 font-medium hidden md:block">
+            <a href="#" class="hover:text-cyan-400 transition">Collezione</a>
+            <a href="#" class="hover:text-cyan-400 transition">Allestimenti</a>
+            <a href="#" class="bg-white text-black px-6 py-2 rounded-full font-bold hover:bg-cyan-400 transition">Contatti</a>
+        </div>
+    </nav>
+
+    <header class="hero-pattern py-20 px-6 text-center">
+        <h2 class="text-6xl md:text-8xl font-black mb-6 leading-tight">Oltre il <span class="gradient-text">Beige.</span><br>Solo Colore Puro.</h2>
+        <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10">Trasformiamo il tuo spazio in un ecosistema vibrante. Scopri la selezione più esclusiva di pesci tropicali al mondo.</p>
+        <button class="bg-pink-600 hover:bg-pink-500 text-white px-10 py-4 rounded-full text-lg font-bold transition shadow-lg shadow-pink-500/20">Esplora la Galleria</button>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="grid">
+            <!-- Cards dinamiche -->
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-800 py-12 text-center text-slate-500">
+        <p>© 2023 Daniele Noto Tropical Aquarium. Design Anti-Beige.</p>
+    </footer>
+
+    <script>
+        const fishes = [
+            { name: "Neon Tetra", color: "from-blue-500 to-cyan-300", img: "https://images.unsplash.com/photo-1546027667-463321524e93?auto=format&fit=crop&q=80&w=600" },
+            { name: "Betta Splendens", color: "from-purple-600 to-pink-500", img: "https://images.unsplash.com/photo-1524704796725-9fc30641213d?auto=format&fit=crop&q=80&w=600" },
+            { name: "Discus King", color: "from-orange-500 to-yellow-400", img: "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&q=80&w=600" }
+        ];
+
+        const grid = document.getElementById('grid');
+        fishes.forEach(fish => {
+            grid.innerHTML += `
+                <div class="fish-card bg-slate-800 p-4 rounded-3xl overflow-hidden cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br ${fish.color} rounded-2xl mb-6 overflow-hidden relative">
+                        <img src="${fish.img}" class="w-full h-full object-cover opacity-80 mix-blend-overlay">
+                    </div>
+                    <h3 class="text-2xl font-bold ml-2">${fish.name}</h3>
+                    <p class="text-slate-400 ml-2 mb-4">Colorazione premium certificata</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
